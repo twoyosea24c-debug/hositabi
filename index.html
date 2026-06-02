@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>星旅コンパス MVP</title>
+  <meta name="description" content="生年月日、出発地、旅行日程、移動方法、予算からおすすめ方位と開運旅行プランを提案するWebアプリMVP。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Fortune Trip Planner</p>
+        <h1>星旅コンパス</h1>
+      </div>
+      <nav class="nav">
+        <button data-view="home">ホーム</button>
+        <button data-view="profile">プロフィール</button>
+        <button data-view="trip">プラン作成</button>
+        <button data-view="saved">保存済み</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">あなたの星と旅の日時から</p>
+          <h2>運気を運ぶ方角を見つける</h2>
+          <p class="lead">生年月日、登録した星、出発地、旅行日程、移動方法、予算をもとに、おすすめ方位と開運旅行プランを提案します。</p>
+          <div class="actions">
+            <button class="primary" data-view="profile">プロフィールを登録する</button>
+            <button class="secondary" data-view="trip">旅行プランを作る</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="compass">
+            <span class="north">N</span>
+            <span class="east">E</span>
+            <span class="south">S</span>
+            <span class="west">W</span>
+            <div class="needle"></div>
+          </div>
+          <p>方位 × 星タイプ × 旅の条件</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        この診断はエンタメ・旅行先選びの参考情報です。本サービスには広告およびアフィリエイトリンクが含まれます。
+      </div>
+
+      <div class="ad-slot">広告：週末の開運旅におすすめの宿を探す</div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <div class="section-head">
+        <p class="eyebrow">Profile</p>
+        <h2>プロフィール登録</h2>
+        <p>入力情報はこのブラウザのlocalStorageに保存されます。</p>
+      </div>
+      <form id="profileForm" class="card form-grid">
+        <label>ニックネーム
+          <input name="nickname" placeholder="例：Aki" />
+        </label>
+        <label>生年月日 *
+          <input name="birthDate" type="date" required />
+        </label>
+        <label>出生時間 任意
+          <input name="birthTime" type="time" />
+        </label>
+        <label>住んでいる都道府県 *
+          <input name="homePrefecture" placeholder="例：東京都" required />
+        </label>
+        <label>住んでいる市区町村 *
+          <input name="homeCity" placeholder="例：新宿区" required />
+        </label>
+        <label>よく使う移動方法
+          <select name="defaultTransport">
+            <option value="train">電車</option>
+            <option value="car">車</option>
+            <option value="flight">飛行機</option>
+            <option value="bus">バス</option>
+            <option value="walk">徒歩・近場</option>
+            <option value="auto">おまかせ</option>
+          </select>
+        </label>
+        <label>通常の旅行予算
+          <input name="defaultBudget" type="number" min="0" value="30000" />
+        </label>
+        <label>好きな星・惑星
+          <select name="favoritePlanet">
+            <option>太陽</option>
+            <option>月</option>
+            <option>水星</option>
+            <option>金星</option>
+            <option>火星</option>
+            <option>木星</option>
+            <option>土星</option>
+            <option>おまかせ</option>
+          </select>
+        </label>
+        <label>興味のある運勢テーマ
+          <select name="interestTheme">
+            <option value="love">恋愛運</option>
+            <option value="work">仕事運</option>
+            <option value="money">金運</option>
+            <option value="health">健康運</option>
+            <option value="healing">癒やし</option>
+            <option value="reset">リセット</option>
+            <option value="family">家族運</option>
+            <option value="challenge">挑戦</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="primary" type="submit">保存する</button>
+        </div>
+      </form>
+      <div id="profileMessage" class="message"></div>
+    </section>
+
+    <section id="view-trip" class="view">
+      <div class="section-head">
+        <p class="eyebrow">Trip Request</p>
+        <h2>旅行条件入力</h2>
+      </div>
+      <form id="tripForm" class="card form-grid">
+        <label>出発地 *
+          <select name="departureName" required>
+            <option value="東京駅">東京駅</option>
+            <option value="横浜">横浜</option>
+            <option value="大阪">大阪</option>
+            <option value="京都">京都</option>
+            <option value="名古屋">名古屋</option>
+            <option value="福岡">福岡</option>
+            <option value="札幌">札幌</option>
+            <option value="仙台">仙台</option>
+          </select>
+        </label>
+        <label>出発日時 *
+          <input name="startDateTime" type="datetime-local" required />
+        </label>
+        <label>帰宅日時 *
+          <input name="endDateTime" type="datetime-local" required />
+        </label>
+        <label>移動方法 *
+          <select name="transportMethod" required>
+            <option value="train">電車</option>
+            <option value="car">車</option>
+            <option value="flight">飛行機</option>
+            <option value="bus">バス</option>
+            <option value="walk">徒歩・近場</option>
+            <option value="auto">おまかせ</option>
+          </select>
+        </label>
+        <label>予算 *
+          <input name="budget" type="number" min="0" value="30000" required />
+        </label>
+        <label>旅行テーマ *
+          <select name="theme" required>
+            <option value="love">恋愛運</option>
+            <option value="work">仕事運</option>
+            <option value="money">金運</option>
+            <option value="health">健康運</option>
+            <option value="healing">癒やし</option>
+            <option value="reset">リセット</option>
+            <option value="family">家族運</option>
+            <option value="challenge">挑戦</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="primary" type="submit">方位を診断する</button>
+        </div>
+      </form>
+      <div id="tripMessage" class="message"></div>
+    </section>
+
+    <section id="view-result" class="view">
+      <div id="resultMount"></div>
+    </section>
+
+    <section id="view-saved" class="view">
+      <div class="section-head">
+        <p class="eyebrow">Saved Plans</p>
+        <h2>保存済みプラン</h2>
+      </div>
+      <div id="savedMount"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 星旅コンパス MVP</p>
+      <p>診断はエンタメ・旅行先選びの参考情報です。広告・アフィリエイトリンクを含みます。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
